@@ -35,9 +35,16 @@ def complete_task(tasks):
         print("Lista vacia ")
         return
     list_tasks(tasks)
-    numero = int(input("Ingresa el numero de tarea completada "))
-    tasks[numero - 1]["done"] = True
-    return tasks
+    while True:
+        try:
+            numero = int(input("Ingresa el numero de tarea completada "))
+            if len(tasks) >= numero and numero >= 1:
+                tasks[numero - 1]["done"] = True
+                return tasks
+            else:
+                print("Ingresa un número valido ")
+        except ValueError:
+            print("Ingresa un número valido ")
 
 
 def delete_tasks(tasks):
@@ -46,30 +53,37 @@ def delete_tasks(tasks):
         return []
     list_tasks(tasks)
     while True:
-        numero = int(input("Ingresa el numero de tarea que quieres eliminar "))
-        if len(tasks) >= numero and numero >= 1:
-            tasks.pop(numero-1)
-            return tasks
-        else:
-            print("Ingresa un número valido: ")
+        try:
+            numero = int(
+                input("Ingresa el numero de tarea que quieres eliminar "))
+            if len(tasks) >= numero and numero >= 1:
+                tasks.pop(numero-1)
+                return tasks
+            else:
+                print("Ingresa un número valido: ")
+        except ValueError:
+            print("Ingresa un número válido")
 
 
 def print_options():
     print("0.- Ver opciones \n 1.- Agregar Tarea \n 2.- Borrar Tarea \n 3.- Listar Tareas \n 4.- Marcar como completadas \n 5.- Salir \n")
 
 
-tasks = load_tasks()
-
-print_options()
-while True:
+def try_input():
     while True:
         try:
             opcion = int(input())
-            break
+            return opcion
         except ValueError:
             print("Ingresa un número válido: ")
             print_options()
 
+
+tasks = load_tasks()
+
+print_options()
+while True:
+    opcion = try_input()
     if opcion == 0:
         print_options()
     elif opcion == 1:
