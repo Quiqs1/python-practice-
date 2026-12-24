@@ -1,14 +1,14 @@
 [
     {
+        "titulo": "Ejercicio",
+        "done": false
+    },
+    {
         "titulo": "Tarea",
         "done": false
     },
     {
-        "titulo": "Ver Netflix",
-        "done": true
-    },
-    {
-        "titulo": "Programar",
+        "titulo": "Serie",
         "done": false
     }
 ]

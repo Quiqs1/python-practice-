@@ -5,7 +5,7 @@ def load_tasks():
     try:
         with open("tasks.json", "r", encoding="utf-8") as archivo:
             return json.load(archivo)
-    except FileNotFoundError:
+    except (FileNotFoundError, json.JSONDecodeError):
         return []
 
 
@@ -31,6 +31,9 @@ def list_tasks(tasks):
 
 
 def complete_task(tasks):
+    if not tasks:
+        print("Lista vacia ")
+        return
     list_tasks(tasks)
     numero = int(input("Ingresa el numero de tarea completada "))
     tasks[numero - 1]["done"] = True
@@ -38,29 +41,54 @@ def complete_task(tasks):
 
 
 def delete_tasks(tasks):
+    if not tasks:
+        print("Lista vacia ")
+        return []
     list_tasks(tasks)
-    numero = int(input("Ingresa el numero de tarea que quieres eliminar "))
-    tasks.pop(numero-1)
-    return tasks
+    while True:
+        numero = int(input("Ingresa el numero de tarea que quieres eliminar "))
+        if len(tasks) >= numero and numero >= 1:
+            tasks.pop(numero-1)
+            return tasks
+        else:
+            print("Ingresa un número valido: ")
+
+
+def print_options():
+    print("0.- Ver opciones \n 1.- Agregar Tarea \n 2.- Borrar Tarea \n 3.- Listar Tareas \n 4.- Marcar como completadas \n 5.- Salir \n")
 
 
 tasks = load_tasks()
 
-print("0.- Ver opciones \n 1.- Agregar Tarea \n 2.- Borrar Tarea \n 3.- Listar Tareas \n 4.- Marcar como completadas \n 5.- Salir \n")
+print_options()
 while True:
-    opcion = int(input())
+    while True:
+        try:
+            opcion = int(input())
+            break
+        except ValueError:
+            print("Ingresa un número válido: ")
+            print_options()
+
     if opcion == 0:
-        print(" 0.- Ver opciones \n 1.- Agregar Tarea \n 2.- Borrar Tarea \n 3.- Listar Tareas \n 4.- Marcar como completadas \n 5.- Salir \n")
+        print_options()
     elif opcion == 1:
         add_task(tasks)
         save_tasks()
+        print_options()
     elif opcion == 2:
         delete_tasks(tasks)
         save_tasks()
+        print_options()
     elif opcion == 3:
         list_tasks(tasks)
+        print_options()
     elif opcion == 4:
         complete_task(tasks)
         save_tasks()
+        print_options()
     elif opcion == 5:
         break
+    else:
+        print("Ingresa un número valido: ")
+        print_options()
